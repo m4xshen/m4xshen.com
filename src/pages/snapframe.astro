@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../consts';
+import grid from '../assets/snapframe/1-grid.png';
+import editor from '../assets/snapframe/2-editor.png';
+import share from '../assets/snapframe/3-share.png';
+
+const description =
+  'Save any frame of your videos as a full-resolution photo, with the original date, location and camera details.';
+
+const screenshots = [
+  { src: grid, alt: 'Grid of videos from the Photos library' },
+  { src: editor, alt: 'Frame editor with a scrubber and frame stepping' },
+  { src: share, alt: 'Share sheet for a snapped frame' },
+];
+---
+
+<BaseLayout title={`Snapframe | ${SITE_TITLE}`} description={description}>
+  <section class="mb-12">
+    <h1 class="mb-2 text-2xl font-medium text-black">Snapframe</h1>
+    <p class="text-gray-600">{description}</p>
+  </section>
+
+  <ul class="m-0 mb-12 flex list-disc flex-col gap-2 pl-5 text-gray-600">
+    <li>Step frame by frame to land on the exact moment.</li>
+    <li>Saved at the video's full resolution, up to 4K.</li>
+    <li>Keeps the capture date, location and camera details.</li>
+    <li>No account and no ads.</li>
+  </ul>
+
+  <div class="grid grid-cols-3 gap-4">
+    {
+      screenshots.map((shot) => (
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          widths={[240, 480]}
+          sizes="240px"
+        />
+      ))
+    }
+  </div>
+</BaseLayout>
