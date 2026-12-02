@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../../consts';
+
+const email = 'm4xshen@gmail.com';
+
+const faqs = [
+  {
+    question: 'Why can’t I see some of my videos?',
+    answer:
+      'With Limited Photos access, Snapframe only sees the videos you chose. Change the selection in Settings › Apps › Snapframe › Photos.',
+  },
+  {
+    question: 'Where are snapped frames saved?',
+    answer:
+      'Tap Save to Photos in the share sheet. The frame is saved to your library next to the original video.',
+  },
+  {
+    question: 'Why does a video take a while to open?',
+    answer:
+      'Videos stored in iCloud are downloaded first. Keep the app open until the download finishes.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Snapframe Support | ${SITE_TITLE}`}
+  description="Get help with Snapframe."
+>
+  <section class="mb-12">
+    <h1 class="mb-2 text-2xl font-medium text-black">Snapframe Support</h1>
+    <p class="text-gray-600">
+      Questions, bug reports or feedback? Email{' '}
+      <a href={`mailto:${email}`} class="text-black underline">{email}</a>.
+    </p>
+  </section>
+
+  <ul class="m-0 flex list-none flex-col gap-8 p-0">
+    {
+      faqs.map((faq) => (
+        <li>
+          <h2 class="mb-1 font-medium text-black">{faq.question}</h2>
+          <p class="text-gray-600">{faq.answer}</p>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>
