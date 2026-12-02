@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../../consts';
+
+const email = 'm4xshen@gmail.com';
+
+const sections = [
+  {
+    heading: 'Data we collect',
+    body: 'None. Snapframe has no account, no analytics, no ads and no third-party SDKs, and it never sends your data to us or anyone else.',
+  },
+  {
+    heading: 'Photos access',
+    body: 'Snapframe reads the videos in your Photos library so you can pick a frame. Everything happens on your device. Videos stored in iCloud are downloaded by iOS, not by us.',
+  },
+  {
+    heading: 'Saved frames',
+    body: 'When you save a frame, it goes to your Photos library with the original video’s date, location and camera details. When you share a frame, it goes only to the app or person you choose, under their own privacy terms.',
+  },
+  {
+    heading: 'Retention and deletion',
+    body: 'We keep no data. A frame is held in a temporary file only while the share sheet is open, then deleted. Frames you saved stay in your Photos library until you delete them there. You can turn off Photos access at any time in Settings.',
+  },
+  {
+    heading: 'Changes',
+    body: 'If this policy changes, the new version will be posted on this page with a new effective date.',
+  },
+];
+---
+
+<BaseLayout
+  title={`Snapframe Privacy Policy | ${SITE_TITLE}`}
+  description="Snapframe collects no data."
+>
+  <section class="mb-12">
+    <h1 class="mb-2 text-2xl font-medium text-black">
+      Snapframe Privacy Policy
+    </h1>
+    <p class="text-gray-600">Effective December 2, 2026</p>
+  </section>
+
+  <ul class="m-0 mb-12 flex list-none flex-col gap-8 p-0">
+    {
+      sections.map((section) => (
+        <li>
+          <h2 class="mb-1 font-medium text-black">{section.heading}</h2>
+          <p class="text-gray-600">{section.body}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="text-gray-600">
+    Questions? Email{' '}
+    <a href={`mailto:${email}`} class="text-black underline">{email}</a>.
+  </p>
+</BaseLayout>
